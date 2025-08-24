@@ -21,16 +21,21 @@ import {
 } from "@/components/ui/sidebar"
 import { Button } from "../ui/button";
 import logo from "@/assets/logo/logo.jpg";
-import { LayoutDashboard, Users, UserCheck, LogOut, Package, HelpCircle, MessageCircle, Settings } from "lucide-react"
+import { Users, Settings, LogOut } from "lucide-react"
+import { IoHomeOutline } from "react-icons/io5";
+import { LuSunMedium } from "react-icons/lu";
+import { PiChurchLight } from "react-icons/pi";
+import { HiOutlineUserGroup } from "react-icons/hi2";
+import { BsSignpostSplit } from "react-icons/bs";
 
 // Menu items
 const menuItems = [
-  { title: "Dashboard", icon: LayoutDashboard, href: "/dashboard/overview" },
+  { title: "Dashboard", icon: IoHomeOutline, href: "/dashboard/overview" },
+  { title: "Inspiration Management", icon: LuSunMedium, href: "/dashboard/providers" },
   { title: "User Management", icon: Users, href: "/dashboard/users" },
-  { title: "Provider Management", icon: UserCheck, href: "/dashboard/providers" },
-  { title: "Quality Management", icon: Package, href: "/dashboard/qualitylist" },
-  { title: "Help Center", icon: HelpCircle, href: "/dashboard/help" },
-  { title: "Message", icon: MessageCircle, href: "/dashboard/messages" },
+  { title: "Church Management", icon: PiChurchLight, href: "/dashboard/qualitylist" },
+  { title: "Group Management", icon: HiOutlineUserGroup, href: "/dashboard/help" },
+  { title: "Posts Management", icon: BsSignpostSplit, href: "/dashboard/messages" },
   { title: "Settings", icon: Settings, href: "/dashboard/settings" },
 ]
 
@@ -60,7 +65,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
     <Sidebar variant="inset" collapsible="icon" {...props}>
       <SidebarHeader>
         <div className="flex items-center gap-2 px-4 py-2">
-           <Link href="/">
+          <Link href="/">
             <Image
               src={logo}
               alt="Quick Online Deals"
@@ -74,33 +79,32 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       <SidebarContent>
         <SidebarGroup>
           <SidebarGroupContent>
-         <SidebarMenu className="space-y-1">
-            {menuItems.map((item) => {
-              const isActive = pathname === item.href
-              const IconComponent = item.icon
+            <SidebarMenu className="space-y-1">
+              {menuItems.map((item) => {
+                const isActive = pathname === item.href
+                const IconComponent = item.icon
 
-              return (
-                <SidebarMenuItem key={item.href}>
-                  <SidebarMenuButton
-                    asChild
-                    className={`
+                return (
+                  <SidebarMenuItem key={item.href}>
+                    <SidebarMenuButton
+                      asChild
+                      className={`
                       w-full h-12 rounded-lg transition-all duration-200 hover:bg-gray-50
-                      ${
-                        isActive
+                      ${isActive
                           ? "bg-gradient-to-r from-purple-500 to-bprimary hover:text-white text-white hover:from-purple-600 hover:to-bprimary"
                           : "text-gray-600 hover:text-gray-900"
-                      }
+                        }
                     `}
-                  >
-                    <Link href={item.href} className="flex items-center gap-3 px-3">
-                      <IconComponent className="h-8 w-8 flex-shrink-0" />
-                      <span className="font-medium">{item.title}</span>
-                    </Link>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              )
-            })}
-          </SidebarMenu>
+                    >
+                      <Link href={item.href} className="flex items-center gap-3 px-3">
+                        <IconComponent className="h-8 w-8 flex-shrink-0" />
+                        <span className="font-medium">{item.title}</span>
+                      </Link>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                )
+              })}
+            </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
       </SidebarContent>

@@ -5,28 +5,24 @@ import DashboardStatCard from "@/components/dashboard/DashboardStatCard";
 import { ChartBarDefault } from "@/components/dashboard/ChartBarDefault";
 import UserAnalyticsCard from "@/components/dashboard/card/UserAnalyticsCard";
 import SellingService from "@/components/dashboard/card/SellingService";
-import { getIconComponent } from "@/utils/icon-mapper";
+// import { getIconComponent } from "@/utils/icon-mapper";
 
 const Dashboard = () => {
   return (
     <div>
       <div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {dashboardStats.map((stat) => {
-            const IconComponent = getIconComponent(stat.icon);
-
-            return (
-              <DashboardStatCard
-                key={stat.id}
-                title={stat.title}
-                value={stat.value}
-                icon={IconComponent}
-                bgColor={stat.bgColor}
-                iconColor={stat.iconColor}
-                textColor={stat.textColor}
-              />
-            );
-          })}
+           {dashboardStats.map((stat) => (
+            <DashboardStatCard
+              key={stat.id}
+              title={stat.title}
+              value={stat.value}
+              icon={stat.icon}
+              bgColor={stat.bgColor}
+              iconColor={stat.iconColor}
+              textColor={stat.textColor}
+            />
+          ))}
         </div>
       </div>
       {/* order insights */}
