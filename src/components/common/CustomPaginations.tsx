@@ -24,7 +24,7 @@ export default function CustomPaginations({
   return (
     <div>
       <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-        <div className="text-sm text-black text-muted-foreground order-2 sm:order-1">
+        <div className="text-sm text-black  order-2 sm:order-1">
           Showing {startIndex + 1} to {Math.min(startIndex + itemsPerPage, totalItems)} of {totalItems} users
         </div>
         <Pagination className="order-1 sm:order-2 text-black">
@@ -32,7 +32,7 @@ export default function CustomPaginations({
             <PaginationItem>
               <Button
                 onClick={() => onPageChange(Math.max(1, currentPage - 1))}
-                className={`px-2 bg-transparent border text-black ${
+                className={`px-2  bg-white hover:bg-bprimary cursor-pointer border text-black ${
                   currentPage === 1 ? "pointer-events-none opacity-50" : "cursor-pointer"
                 } hover:text-white hover:bg-primary`}
               >
@@ -51,8 +51,8 @@ export default function CustomPaginations({
                       onClick={() => onPageChange(page)}
                       className={
                         page === currentPage
-                          ? "bg-primary text-white hover:text-white hover:bg-primary/90"
-                          : "hover:bg-secondary/20 hover:text-primary"
+                          ? "hover:bg-bprimary/90 bg-bprimary  text-white hover:text-white "
+                          : "hover:bg-secondary/20 hover:text-bprimary border border-bprimary cursor-pointer"
                       }
                     >
                       {page}

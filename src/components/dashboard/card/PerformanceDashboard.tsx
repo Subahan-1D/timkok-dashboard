@@ -1,112 +1,114 @@
-"use client";
+"use client"
 
-import { useState } from "react";
-import { LineChart, Line, XAxis, YAxis, ResponsiveContainer } from "recharts";
-import { Button } from "@/components/ui/button";
+import { Area, AreaChart, CartesianGrid, XAxis } from "recharts"
+
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import { ChevronDown } from "lucide-react";
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card"
+import {
+  ChartConfig,
+  ChartContainer,
+  ChartTooltip,
+  ChartTooltipContent,
+} from "@/components/ui/chart"
 
-const data = [
-  { day: "Mon", completed: 45, rejected: 12 },
-  { day: "Tue", completed: 52, rejected: 15 },
-  { day: "Wed", completed: 38, rejected: 18 },
-  { day: "Thu", completed: 65, rejected: 14 },
-  { day: "Fri", completed: 48, rejected: 16 },
-  { day: "Sat", completed: 72, rejected: 11 },
-  { day: "Sun", completed: 58, rejected: 19 },
-];
+export const description = "An area chart with gradient fill"
 
-const timeRanges = ["Daily", "Weekly", "Monthly", "Yearly"];
+const chartData = [
+  { month: "January", desktop: 186 },
+  { month: "February", desktop: 305 },
+  { month: "March", desktop: 237 },
+  { month: "April", desktop: 73 },
+  { month: "May", desktop: 209 },
+  { month: "June", desktop: 214 },
+]
 
-export default function PerformanceDashboard() {
-  const [selectedRange, setSelectedRange] = useState("Weekly");
+const chartConfig = {
+  desktop: {
+    label: "Desktop",
+    color: "#ffce1b",
+  },
 
+} satisfies ChartConfig
+
+export function PerformanceDashboard() {
   return (
-    <div className="w-full  mx-auto">
-      <div className="bg-white  rounded-lg border border-gray-200 p-6">
-        {/* Header */}
-        <div className="flex items-center justify-between mb-8">
-          <h2 className="text-2xl font-semibold text-gray-900">Performance</h2>
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button
-                variant="outline"
-                className="flex items-center gap-2 bg-transparent"
-              >
-                {selectedRange}
-                <ChevronDown className="h-4 w-4" />
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end">
-              {timeRanges.map((range) => (
-                <DropdownMenuItem
-                  key={range}
-                  onClick={() => setSelectedRange(range)}
-                >
-                  {range}
-                </DropdownMenuItem>
-              ))}
-            </DropdownMenuContent>
-          </DropdownMenu>
-        </div>
-
-        {/* Chart */}
-        <div className="h-80 mb-6">
-          <ResponsiveContainer width="100%" height="100%">
-            <LineChart
-              data={data}
-              margin={{
-                top: 20,
-                right: 30,
-                left: 20,
-                bottom: 20,
-              }}
-            >
-              <XAxis
-                dataKey="day"
-                axisLine={false}
-                tickLine={false}
-                tick={{ fontSize: 14, fill: "#6B7280" }}
-                dy={10}
-              />
-              <YAxis hide />
-              <Line
-                type="monotone"
-                dataKey="completed"
-                stroke="#10B981"
-                strokeWidth={3}
-                dot={false}
-                activeDot={{ r: 4, fill: "#10B981" }}
-              />
-              <Line
-                type="monotone"
-                dataKey="rejected"
-                stroke="#EF4444"
-                strokeWidth={3}
-                dot={false}
-                activeDot={{ r: 4, fill: "#EF4444" }}
-              />
-            </LineChart>
-          </ResponsiveContainer>
-        </div>
-
-        {/* Legend */}
-        <div className="flex items-center gap-6">
-          <div className="flex items-center gap-2">
-            <div className="w-4 h-4 bg-green-500 rounded-sm"></div>
-            <span className="text-gray-700 font-medium">Completed</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <div className="w-4 h-4 bg-red-500 rounded-sm"></div>
-            <span className="text-gray-700 font-medium">Rejected</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
+    <Card>
+      <CardHeader>
+        <CardTitle>Active Users</CardTitle>
+        <CardDescription>
+          Showing total visitors for the last 6 months
+        </CardDescription>
+      </CardHeader>
+      <CardContent>
+        <ChartContainer config={chartConfig}>
+          <AreaChart
+            accessibilityLayer
+            data={chartData}
+            margin={{
+              left: 12,
+              right: 12,
+            }}
+          >
+            <CartesianGrid vertical={false} />
+            <XAxis
+              dataKey="month"
+              tickLine={false}
+              axisLine={false}
+              tickMargin={8}
+              tickFormatter={(value) => value.slice(0, 3)}
+            />
+            <ChartTooltip cursor={false} content={<ChartTooltipContent />} />
+            <defs>
+              <linearGradient id="fillDesktop" x1="0" y1="0" x2="0" y2="1">
+                <stop
+                  offset="5%"
+                  stopColor="var(--color-desktop)"
+                  stopOpacity={0.8}
+                />
+                <stop
+                  offset="95%"
+                  stopColor="var(--color-desktop)"
+                  stopOpacity={0.1}
+                />
+              </linearGradient>
+              <linearGradient id="fillMobile" x1="0" y1="0" x2="0" y2="1">
+                <stop
+                  offset="5%"
+                  stopColor="var(--color-mobile)"
+                  stopOpacity={0.8}
+                />
+                <stop
+                  offset="95%"
+                  stopColor="var(--color-mobile)"
+                  stopOpacity={0.1}
+                />
+              </linearGradient>
+            </defs>
+            <Area
+              dataKey="mobile"
+              type="natural"
+              fill="url(#fillMobile)"
+              fillOpacity={0.4}
+              stroke="var(--color-mobile)"
+              stackId="a"
+            />
+            <Area
+              dataKey="desktop"
+              type="natural"
+              fill="url(#fillDesktop)"
+              fillOpacity={0.4}
+              stroke="var(--color-desktop)"
+              stackId="a"
+            />
+          </AreaChart>
+        </ChartContainer>
+      </CardContent>
+      
+    </Card>
+  )
 }

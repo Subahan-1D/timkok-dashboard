@@ -31,7 +31,7 @@ import { BsSignpostSplit } from "react-icons/bs";
 // Menu items
 const menuItems = [
   { title: "Dashboard", icon: IoHomeOutline, href: "/dashboard/overview" },
-  { title: "Inspiration Management", icon: LuSunMedium, href: "/dashboard/providers" },
+  { title: "Inspiration Management", icon: LuSunMedium, href: "/dashboard/inspiration" },
   { title: "User Management", icon: Users, href: "/dashboard/users" },
   { title: "Church Management", icon: PiChurchLight, href: "/dashboard/qualitylist" },
   { title: "Group Management", icon: HiOutlineUserGroup, href: "/dashboard/help" },
@@ -62,9 +62,10 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   }
 
   return (
-    <Sidebar variant="inset" collapsible="icon" {...props}>
-      <SidebarHeader>
-        <div className="flex items-center gap-2 px-4 py-2">
+ <div className="bg-white">
+     <Sidebar variant="inset" collapsible="icon" {...props}>
+      <SidebarHeader className="bg-white">
+        <div className="flex items-center gap-2 px-4  py-2">
           <Link href="/">
             <Image
               src={logo}
@@ -76,7 +77,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
           </Link>
         </div>
       </SidebarHeader>
-      <SidebarContent>
+      <SidebarContent className="bg-white">
         <SidebarGroup>
           <SidebarGroupContent>
             <SidebarMenu className="space-y-1">
@@ -91,7 +92,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                       className={`
                       w-full h-12 rounded-lg transition-all duration-200 hover:bg-gray-50
                       ${isActive
-                          ? "bg-gradient-to-r from-purple-500 to-bprimary hover:text-white text-white hover:from-purple-600 hover:to-bprimary"
+                          ? "bg-bprimary hover:bg-bprimary/95 focus:bg-bprimary/90 hover:text-white text-white "
                           : "text-gray-600 hover:text-gray-900"
                         }
                     `}
@@ -122,5 +123,6 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       </SidebarFooter>
       <SidebarRail />
     </Sidebar>
+ </div>
   )
 }

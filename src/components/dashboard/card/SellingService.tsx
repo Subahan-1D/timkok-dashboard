@@ -14,8 +14,8 @@ import {
 } from "chart.js";
 // import { Line } from "react-chartjs-2";
 // import Image from "next/image";
-import PerformanceDashboard from "./PerformanceDashboard";
 import DynamicServiceCard, { Service } from "./DynamicServiceCard";
+import { PerformanceDashboard } from "./PerformanceDashboard";
 
 ChartJS.register(
   CategoryScale,
