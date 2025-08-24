@@ -6,8 +6,6 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { Eye, EyeOff } from "lucide-react";
-import Link from "next/link";
-import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import AnimationWrapper from "../common/AnimationWrapper";
@@ -18,7 +16,6 @@ import { setUser } from "@/redux/features/authSlice/authSlice";
 import { jwtDecode } from "jwt-decode";
 import Cookies from "js-cookie";
 import { useRouter } from "next/navigation";
-import mainLogo from "@/assets/logo/logo.jpg";
 const formSchema = z.object({
   email: z.string().email({ message: "Please enter a valid email address" }),
   password: z
@@ -98,23 +95,13 @@ export default function Login() {
     >
       <div className="flex flex-col items-start space-y-8">
         {/* Logo */}
-        <Link href={"/"} className="mb-14">
-          <div className="">
-            <Image
-              src={mainLogo}
-              width={70}
-              height={70}
-              className="w-full h-full object-cover"
-              alt="mainlog"
-            />
-          </div>
-        </Link>
+
 
         {/* Heading */}
         <div className="mb-8">
-          <h1 className="text-3xl font-bold text-gray-900 mb-2">Login</h1>
+          <h1 className="text-3xl font-bold text-gray-900 mb-2">Hey! Welcome back</h1>
           <p className="text-gray-600">
-            Let&apos;s login into your account first
+            Sign In to your account
           </p>
         </div>
 
@@ -126,15 +113,15 @@ export default function Login() {
               <div className="group relative">
                 <label
                   htmlFor={emailId}
-                  className="origin-start text-muted-foreground/70 group-focus-within:text-foreground has-[+input:not(:placeholder-shown)]:text-foreground absolute top-1/2 block -translate-y-1/2 cursor-text px-1 text-sm transition-all group-focus-within:pointer-events-none group-focus-within:top-0 group-focus-within:cursor-default group-focus-within:text-xs group-focus-within:font-medium has-[+input:not(:placeholder-shown)]:pointer-events-none has-[+input:not(:placeholder-shown)]:top-0 has-[+input:not(:placeholder-shown)]:cursor-default has-[+input:not(:placeholder-shown)]:text-xs has-[+input:not(:placeholder-shown)]:font-medium"
+                  className="origin-start text-muted-foreground/70 group-focus-within:text-foreground has-[+input:not(:placeholder-shown)]:text-foreground absolute top-1/2 block -translate-y-1/2 cursor-text px-1 text-sm transition-all group-focus-within:pointer-events-none group-focus-within:top-0 group-focus-within:cursor-default group-focus-within:text-[15px] group-focus-within:font-medium has-[+input:not(:placeholder-shown)]:pointer-events-none has-[+input:not(:placeholder-shown)]:top-0 group-focus-within:bg-white lg:group-focus-within:pl-6 group-focus-within:ml-6 group-focus-within:rounded-0 group-focus-within:rounded-[10px] has-[+input:not(:placeholder-shown)]:cursor-default has-[+input:not(:placeholder-shown)]:text-xs has-[+input:not(:placeholder-shown)]:font-medium"
                 >
-                  <span className="bg-background inline-flex px-2">Email</span>
+                  <span className=" inline-flex px-2">Email</span>
                 </label>
                 <Input
                   id={emailId}
                   type="email"
                   placeholder=""
-                  className="w-full border-2 rounded-[32px] py-6 border-gray-200 placeholder:text-gray-400 focus-visible:outline-none focus-visible:ring-0 focus-visible:ring-offset-0 font-semibold"
+                  className="w-full border-2 rounded-[32px] py-6 border-gray-200 bg-white placeholder:text-gray-400 focus-visible:outline-none focus-visible:ring-0 focus-visible:ring-offset-0 font-semibold"
                   {...register("email")}
                 />
                 {errors.email && (
@@ -146,13 +133,13 @@ export default function Login() {
             </div>
 
             {/* Password field */}
-            <div className="space-y-2">
+          <div className="space-y-2">
               <div className="group relative">
                 <label
                   htmlFor={passwordId}
-                  className="origin-start text-muted-foreground/70 group-focus-within:text-foreground has-[+input:not(:placeholder-shown)]:text-foreground absolute top-1/2 block -translate-y-1/2 cursor-text px-1 text-sm transition-all group-focus-within:pointer-events-none group-focus-within:top-0 group-focus-within:cursor-default group-focus-within:text-xs group-focus-within:font-medium has-[+input:not(:placeholder-shown)]:pointer-events-none has-[+input:not(:placeholder-shown)]:top-0 has-[+input:not(:placeholder-shown)]:cursor-default has-[+input:not(:placeholder-shown)]:text-xs has-[+input:not(:placeholder-shown)]:font-medium"
+                 className="origin-start text-muted-foreground/70 group-focus-within:text-foreground has-[+input:not(:placeholder-shown)]:text-foreground absolute top-1/2 block -translate-y-1/2 cursor-text px-1 text-sm transition-all group-focus-within:pointer-events-none group-focus-within:top-0 group-focus-within:cursor-default group-focus-within:text-[15px] group-focus-within:font-medium has-[+input:not(:placeholder-shown)]:pointer-events-none has-[+input:not(:placeholder-shown)]:top-0 group-focus-within:bg-white lg:group-focus-within:pl-6 group-focus-within:ml-6 group-focus-within:rounded-0 group-focus-within:rounded-[10px] has-[+input:not(:placeholder-shown)]:cursor-default has-[+input:not(:placeholder-shown)]:text-xs has-[+input:not(:placeholder-shown)]:font-medium z-[9999]"
                 >
-                  <span className="bg-background inline-flex px-2">
+                  <span className=" inline-flex px-2">
                     Password
                   </span>
                 </label>
@@ -160,8 +147,8 @@ export default function Login() {
                   <Input
                     id={passwordId}
                     type={showPassword ? "text" : "password"}
-                    placeholder=" "
-                    className="w-full py-6 placeholder:text-gray-400 border-2 rounded-[32px] focus-visible:outline-none focus-visible:ring-0 focus-visible:ring-offset-0 font-semibold pr-10"
+                    
+                    className="w-full border-2  rounded-[32px] py-6 border-gray-200 bg-white placeholder:text-gray-400 focus-visible:outline-none focus-visible:ring-0 focus-visible:ring-offset-0 font-semibold"
                     {...register("password")}
                   />
                   <Button
@@ -185,36 +172,30 @@ export default function Login() {
                 )}
               </div>
             </div>
+
+
           </div>
 
           {/* Remember me and Forgot password */}
-          <div className="flex items-center justify-end">
+          {/* <div className="flex items-center justify-end">
             <Link
               href="/forgot-password"
               className="text-sm text-bsecondary hover:text-bsecondary/80 font-semibold hover:underline"
             >
               Forgot Password
             </Link>
-          </div>
+          </div> */}
 
           {/* Sign in button */}
           <Button
             type="submit"
             disabled={isLoading}
-            className="w-full h-12 bg-bprimary hover:bg-bprimary/80 text-white font-medium rounded-[32px]"
+            className="w-full h-12 lg:bg-bprimary bg-white lg:hover:bg-bprimary/80 lg:text-white text-black cursor-pointer hover:bg-gray-50 font-medium rounded-[32px]"
           >
             {isLoading ? "Signing In..." : "Sign In"}
           </Button>
 
-          <div className="text-center text-sm text-slate-600">
-            Don&apos;t have an account?{" "}
-            <Link
-              href="/register"
-              className="font-semibold text-slate-900 hover:underline"
-            >
-              Sign Up
-            </Link>
-          </div>
+
         </form>
       </div>
     </AnimationWrapper>

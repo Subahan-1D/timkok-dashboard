@@ -1,9 +1,8 @@
-import type { LucideIcon } from "lucide-react"
 
 interface DashboardStatCardProps {
   title: string
   value: string
-  icon: LucideIcon
+  icon: React.ComponentType<React.SVGProps<SVGSVGElement>>;  // Accept an SVG icon component with className
   bgColor: string
   iconColor: string
   textColor: string
@@ -24,7 +23,7 @@ export default function DashboardStatCard({
           <p className={`text-sm font-medium ${textColor} mb-2`}>{title}</p>
           <p className="text-2xl font-bold text-gray-900">{value}</p>
         </div>
-        <div className={`${bgColor} p-3 rounded-full`}>
+         <div className={`${bgColor} p-3 rounded-full`}>
           <Icon className={`h-6 w-6 ${iconColor}`} />
         </div>
       </div>
