@@ -1,11 +1,11 @@
 // import ProductCategory from "@/components/dashboard/ProviderTable";
 
-import ProviderTable from "@/components/dashboard/ProviderTable";
+import InspirationTable from "@/components/dashboard/InspirationTable";
 
 export default function Page() {
     return (
         <div>
-            <ProviderTable/>
+            <InspirationTable/>
         </div>
     );
 }

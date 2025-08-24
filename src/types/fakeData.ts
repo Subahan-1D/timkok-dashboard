@@ -266,3 +266,85 @@ export const notificationData: NotificationItem[] = [
     read: true,
   },
 ];
+
+
+
+export const sampleInspirationPosts = [
+  {
+    id: 1,
+    date: "01-08-2025",
+    title: "Be Still and know...",
+    description: "Even in our weakest mom...",
+    status: "Published",
+  },
+  {
+    id: 2,
+    date: "02-08-2025",
+    title: "The Lord is my shepherd...",
+    description: "Even in our weakest mom...",
+    status: "Published",
+  },
+  {
+    id: 3,
+    date: "03-08-2025",
+    title: "You are the light of the wo...",
+    description: "Even in our weakest mom...",
+    status: "Published",
+  },
+  {
+    id: 4,
+    date: "04-08-2025",
+    title: "Be Still and know...",
+    description: "Even in our weakest mom...",
+    status: "Published",
+  },
+  {
+    id: 5,
+    date: "05-08-2025",
+    title: "You are the light of the wo...",
+    description: "Even in our weakest mom...",
+    status: "Published",
+  },
+  {
+    id: 6,
+    date: "06-08-2025",
+    title: "-----------------------------",
+    description: "-----------------------------",
+    status: "Missing",
+  },
+  {
+    id: 7,
+    date: "07-08-2025",
+    title: "Be Still and know...",
+    description: "Even in our weakest mom...",
+    status: "Published",
+  },
+  {
+    id: 8,
+    date: "08-08-2025",
+    title: "The Lord is my shepherd...",
+    description: "Even in our weakest mom...",
+    status: "Published",
+  },
+  {
+    id: 9,
+    date: "09-08-2025",
+    title: "-----------------------------",
+    description: "-----------------------------",
+    status: "Missing",
+  },
+  {
+    id: 10,
+    date: "10-08-2025",
+    title: "Be Still and know...",
+    description: "Even in our weakest mom...",
+    status: "Published",
+  },
+  {
+    id: 11,
+    date: "11-08-2025",
+    title: "The Lord is my shepherd...",
+    description: "Even in our weakest mom...",
+    status: "Published",
+  },
+]
